@@ -63,6 +63,7 @@ void		rra(t_stack *s, t_statitics *stats);
 void		rrb(t_stack *s, t_statitics *stats);
 void		rrr(t_stack *s1, t_stack *s2, t_statitics *stats);
 
+// parsing
 int	parse_flag(const char *arg, t_input *in);
 int	parse_args(int argc, char **argv, t_input *in);
 int has_duplicate(const int *arr, size_t n);
@@ -72,4 +73,11 @@ void	print_error(void);
 
 // disorder
 double  ft_disorder(const t_stack stack);
+
+// utils
+int find_min_pos(t_element *top);
+void    a_to_top(t_stack *a, size_t pos, t_statitics *stats);
+
+// strategy
+void sort_simple(t_stack *a, t_stack *b, t_statitics *stats);
 #endif

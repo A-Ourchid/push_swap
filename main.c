@@ -22,12 +22,14 @@ int	main(int argc, char **argv)
 	display_stack(a);
 
 	printf("The disorder is : %.2f\n", ft_disorder(a));
+	sort_simple(&a, &b, &stats);
+	display_stack(a);
 	// sa(&a, &stats);
 	// display_stack(a);
 	// pb(&a, &b, &stats);
 	// display_stack(a);
 	// display_stack(b);
-	// clear_memory(a);
+	clear_memory(a);
 	// clear_memory(b);
 	return (0);
 }

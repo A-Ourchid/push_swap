@@ -22,4 +22,13 @@
 
 >> cc *.c
 
-- mfares: invetation accepted.
+# Simple
+
+## Salam MFARES 
+- khdamt simple b algo dyal Simple min extraction methods li kat9alab 3la min number b find_min_pos function ou katkhali top f stack (a) b a_to_top function.
+- sort_simple kat7ab top dyal a f b ou moraha katakhwi stack b f a.
+
+### no9ta mohima
+- mazal marbatha m3a lflag dyal arg
+
+>> cc *.c
