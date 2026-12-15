@@ -17,12 +17,16 @@ int	main(int argc, char **argv)
 	}
 	if (n == 0)
 		return (0);
+	rank_values(in.arr, n);
 	a = create_stack(in.arr, n);
 	free(in.arr);
 	display_stack(a);
 
 	printf("The disorder is : %.2f\n", ft_disorder(a));
-	sort_simple(&a, &b, &stats);
+	if (in.strategy == 1)
+		sort_simple(&a, &b, &stats);
+	else if (in.strategy == 2)
+		sort_medium(&a, &b, &stats);
 	display_stack(a);
 	// sa(&a, &stats);
 	// display_stack(a);

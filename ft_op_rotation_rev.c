@@ -1,6 +1,6 @@
 #include "ft_push_swap.h"
 
-void static rotate_reversd(t_stack *s)
+static void rotate_reversd(t_stack *s)
 {
         t_element *bottom;
 

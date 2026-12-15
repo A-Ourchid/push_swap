@@ -76,8 +76,12 @@ double  ft_disorder(const t_stack stack);
 
 // utils
 int find_min_pos(t_element *top);
+int	find_max_pos(t_element *top);
 void    a_to_top(t_stack *a, size_t pos, t_statitics *stats);
+void    b_to_top(t_stack *b, size_t pos, t_statitics *stats);
 
 // strategy
 void sort_simple(t_stack *a, t_stack *b, t_statitics *stats);
+void    sort_medium(t_stack *a, t_stack *b, t_statitics *stats);
+int rank_values(int *arr, size_t n);
 #endif
