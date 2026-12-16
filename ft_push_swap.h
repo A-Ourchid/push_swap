@@ -8,6 +8,7 @@
 typedef struct s_element
 {
 	int value;
+	size_t	rank;
 	struct s_element *prev;
 	struct s_element *next;
 } t_element;
@@ -43,13 +44,13 @@ typedef struct s_input
 	int	error;
 }	t_input;
 
-t_element	*create_element(int value);
+t_element	*create_element(int value, size_t rank);
 void		push(t_stack *stack, t_element *element);
 t_element	*pull(t_stack *stack);
 size_t		sizeof_stack(t_element *top);
 void		clear_memory(t_stack stack);
 void		display_stack(t_stack stack);
-t_stack		create_stack(int *arr, size_t n);
+t_stack	create_stack(int *arr, size_t *rank, size_t n);
 
 void		pa(t_stack *a, t_stack *b, t_statitics *stats);
 void		pb(t_stack *a, t_stack *b, t_statitics *stats);
@@ -83,5 +84,5 @@ void    b_to_top(t_stack *b, size_t pos, t_statitics *stats);
 // strategy
 void sort_simple(t_stack *a, t_stack *b, t_statitics *stats);
 void    sort_medium(t_stack *a, t_stack *b, t_statitics *stats);
-int rank_values(int *arr, size_t n);
+int	rank_values(int *arr, size_t **ranks, size_t n);
 #endif

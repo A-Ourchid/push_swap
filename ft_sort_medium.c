@@ -23,7 +23,7 @@ static void medium_push_chunks(t_stack *a, t_stack *b, t_statitics *stats, size_
         scan_count = sizeof_stack(a->top);
         while (scan_count > 0)
         {
-            if (a->top->value >= start_chunk && a->top->value < end_chunk)
+            if (a->top->rank >= start_chunk && a->top->rank < end_chunk)
             {
                 pb(a, b, stats);
                 rb(b, stats);

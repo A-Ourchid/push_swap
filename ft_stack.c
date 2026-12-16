@@ -1,6 +1,6 @@
 #include "ft_push_swap.h"
 
-t_element *create_element(int value)
+t_element *create_element(int value, size_t rank)
 {
 	t_element *element;
 
@@ -9,6 +9,7 @@ t_element *create_element(int value)
 		return (NULL);
 	// TODO: propagate the error to other functions proprly
 	element->value = value;
+	element->rank = rank;
 	element->prev = NULL;
 	element->next = NULL;
 	return element;
@@ -92,7 +93,7 @@ void display_stack(t_stack stack)
 	printf("\n");
 }
 
-t_stack create_stack(int *arr, size_t n)
+t_stack create_stack(int *arr, size_t *rank, size_t n)
 {
 	size_t i;
 	t_stack stack = {NULL, NULL};
@@ -101,7 +102,7 @@ t_stack create_stack(int *arr, size_t n)
 	i = n;
 	while (i > 0)
 	{
-		element = create_element(arr[i - 1]);
+		element = create_element(arr[i - 1], rank[i - 1]);
 		if (!element)
 		{
 			clear_memory(stack);

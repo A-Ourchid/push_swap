@@ -16,28 +16,22 @@ static int  count_smaller(int *arr, size_t n, int val)
     return (big);
 }
 
-int rank_values(int *arr, size_t n)
+int rank_values(int *arr, size_t **ranks, size_t n)
 {
-    int *tmp;
+    size_t *rank;
     size_t  i;
 
     if (n == 0)
         return(1);
-    tmp = malloc(n * sizeof(int));
-    if (!tmp)
+    rank = malloc(n * sizeof(size_t));
+    if (!rank)
         return (1);
     i = 0;
     while (i < n)
     {
-        tmp[i] = count_smaller(arr, n, arr[i]);
+        rank[i] = count_smaller(arr, n, arr[i]);
         i++;
     }
-    i = 0;
-    while (i < n)
-    {
-        arr[i] = tmp[i];
-        i++;
-    }
-    free(tmp);
+    *ranks = rank;
     return (0);
 }

@@ -5,6 +5,7 @@ int	main(int argc, char **argv)
 {
 	t_input	in;
 	int			n;
+	size_t	*rank = NULL;
 	t_stack		a;
 	t_stack		b = {0};
 	t_statitics	stats = {0};
@@ -17,8 +18,9 @@ int	main(int argc, char **argv)
 	}
 	if (n == 0)
 		return (0);
-	rank_values(in.arr, n);
-	a = create_stack(in.arr, n);
+	rank_values(in.arr, &rank, n);
+	a = create_stack(in.arr, rank, n);
+	free(rank);
 	free(in.arr);
 	display_stack(a);
 
