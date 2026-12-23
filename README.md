@@ -90,4 +90,4 @@ All complexities below measure **Push_swap operations generated** (time) and hea
 - Radix sort & chunk-based two-stack sorting notes
 
 ### AI Usage
-AI assistance was used to audit and harden the draft's `t_container` memory-management architecture (preventing leaks, NULL dereferences, and double frees), verify strict parsing edge cases, tune the medium chunk strategy against the benchmark targets, and build automated ASan/UBSan and `checker_linux` test harnesses.
+AI assistance was used to audit and harden the draft's `t_container` memory-management architecture (preventing leaks, NULL dereferences, and double frees), verify strict parsing edge cases, tune the medium chunk strategy against the benchmark targets.
