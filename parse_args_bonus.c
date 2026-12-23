@@ -1,0 +1,65 @@
+#include "checker_bonus.h"
+
+static size_t	count_all_numbers(int argc, char **argv)
+{
+	int		i;
+	size_t	total;
+
+	total = 0;
+	i = 1;
+	while (i < argc)
+	{
+		if (!is_blank_str(argv[i]))
+			total += count_words(argv[i]);
+		i++;
+	}
+	return (total);
+}
+
+static void	parse_arg_tokens(t_container *c, const char *arg, size_t *idx)
+{
+	size_t	j;
+	int		val;
+
+	split_ws(c, arg);
+	j = 0;
+	while (c->tokens[j])
+	{
+		if (!parse_int(c->tokens[j], &val))
+			exit_error(c);
+		c->in->arr[*idx] = val;
+		(*idx)++;
+		j++;
+	}
+	free_str_array(&c->tokens);
+}
+
+static void	fill_numbers(t_container *c, int argc, char **argv)
+{
+	int		i;
+	size_t	idx;
+
+	i = 1;
+	idx = 0;
+	while (i < argc)
+	{
+		if (!is_blank_str(argv[i]))
+			parse_arg_tokens(c, argv[i], &idx);
+		i++;
+	}
+}
+
+void	parse_args(t_container *c, int argc, char **argv)
+{
+	if (!c || !c->in || !argv)
+		exit_error(c);
+	c->in->n = 0;
+	c->in->arr = NULL;
+	c->in->n = count_all_numbers(argc, argv);
+	if (c->in->n == 0)
+		return ;
+	c->in->arr = safe_malloc(c, c->in->n * sizeof(int));
+	fill_numbers(c, argc, argv);
+	if (has_duplicate(c->in->arr, c->in->n))
+		exit_error(c);
+}

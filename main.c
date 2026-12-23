@@ -1,41 +1,20 @@
-#include <stdio.h>
-#include "ft_push_swap.h"
+#include "push_swap.h"
 
 int	main(int argc, char **argv)
 {
-	t_input	in;
-	int			n;
-	size_t	*rank = NULL;
-	t_stack		a;
-	t_stack		b = {0};
-	t_statitics	stats = {0};
+	t_container	c;
 
-	n = parse_args(argc, argv, &in);
-	if (n == -1)
-	{
-		print_error();
-		return (1);
-	}
-	if (n == 0)
-		return (0);
-	rank_values(in.arr, &rank, n);
-	a = create_stack(in.arr, rank, n);
-	free(rank);
-	free(in.arr);
-	display_stack(a);
-
-	printf("The disorder is : %.2f\n", ft_disorder(a));
-	if (in.strategy == 1)
-		sort_simple(&a, &b, &stats);
-	else if (in.strategy == 2)
-		sort_medium(&a, &b, &stats);
-	display_stack(a);
-	// sa(&a, &stats);
-	// display_stack(a);
-	// pb(&a, &b, &stats);
-	// display_stack(a);
-	// display_stack(b);
-	clear_memory(a);
-	// clear_memory(b);
+	init_container(&c, 1);
+	if (argc < 2)
+		exit_clean(&c, 0);
+	alloc_container(&c);
+	parse_args(&c, argc, argv, 1);
+	if (c.in->n == 0)
+		exit_clean(&c, 0);
+	rank_values(&c);
+	build_stack(&c, c.in->arr, c.ranks, c.in->n);
+	sort_stack(&c);
+	print_bench(&c);
+	exit_clean(&c, 0);
 	return (0);
 }

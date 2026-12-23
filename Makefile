@@ -1,34 +1,93 @@
-NAME = push_swap.a
+NAME = push_swap
+BONUS_NAME = checker
 
 CC = cc
+CFLAGS = -Wall -Wextra -Werror
 
-CFLAGS = -Wall -Wextra 
+HEADERS = push_swap.h \
+	ft_printf.h
 
-AR = ar rcs
+BONUS_HEADERS = checker_bonus.h \
+	get_next_line_bonus.h \
+	ft_printf_bonus.h
 
-RM = rm -f
+PRINTF_SRCS = ft_printf.c \
+	ft_print_char.c \
+	ft_print_nbr.c \
+	ft_print_hex.c
 
-SRCS = ft_args.c ft_disorder.c ft_find_pos.c ft_flags.c \
-       ft_op_rotation_rev.c ft_op_rotation.c ft_op_swap_push.c \
-       ft_parse.c ft_rank.c ft_sort_medium.c ft_sort_simple.c \
-       ft_sort_utils.c ft_stack.c
+SRCS = main.c \
+	container.c \
+	memory.c \
+	err_io.c \
+	bench.c \
+	stack_core.c \
+	stack_utils.c \
+	op_push.c \
+	op_swap.c \
+	op_rotate.c \
+	op_rev_rotate.c \
+	parse_args.c \
+	parse_flags.c \
+	parse_num.c \
+	parse_split.c \
+	rank.c \
+	disorder.c \
+	sort_utils.c \
+	sort_small.c \
+	sort_simple.c \
+	sort_medium.c \
+	sort_complex.c \
+	sort_dispatch.c
 
+BONUS_SRCS = main_bonus.c \
+	container_bonus.c \
+	memory_bonus.c \
+	stack_core_bonus.c \
+	stack_utils_bonus.c \
+	op_push_bonus.c \
+	op_swap_bonus.c \
+	op_rotate_bonus.c \
+	op_rev_rotate_bonus.c \
+	parse_args_bonus.c \
+	parse_num_bonus.c \
+	parse_split_bonus.c \
+	get_next_line_bonus.c \
+	get_next_line_utils_bonus.c \
+	ft_printf_bonus.c \
+	ft_print_char_bonus.c \
+	ft_print_nbr_bonus.c \
+	ft_print_hex_bonus.c
+
+PRINTF_OBJS = $(PRINTF_SRCS:.c=.o)
 OBJS = $(SRCS:.c=.o)
+BONUS_OBJS = $(BONUS_SRCS:.c=.o)
 
 all: $(NAME)
 
-$(NAME): $(OBJS)
-	$(AR) $(NAME) $(OBJS)
+bonus: $(BONUS_NAME)
 
-%.o: %.c ft_push_swap.h
+$(NAME): $(PRINTF_OBJS) $(OBJS)
+	$(CC) $(CFLAGS) $(OBJS) $(PRINTF_OBJS) -o $(NAME)
+
+$(BONUS_NAME): $(BONUS_OBJS)
+	$(CC) $(CFLAGS) $(BONUS_OBJS) -o $(BONUS_NAME)
+
+$(PRINTF_OBJS): %.o: %.c ft_printf.h
+	$(CC) $(CFLAGS) -c $< -o $@
+
+$(OBJS): %.o: %.c $(HEADERS)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+$(BONUS_OBJS): %.o: %.c $(BONUS_HEADERS)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	$(RM) $(OBJS)
+	$(RM) $(OBJS) $(BONUS_OBJS) $(PRINTF_OBJS)
 
 fclean: clean
-	$(RM) $(NAME)
+	$(RM) $(NAME) $(BONUS_NAME)
 
 re: fclean all
 
-.PHONY: clean fclean re all
+.PHONY: all bonus clean fclean re
