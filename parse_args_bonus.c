@@ -12,7 +12,7 @@
 
 #include "checker_bonus.h"
 
-static size_t	count_all_numbers(int argc, char **argv)
+static size_t	count_all_numbers(t_container *c, int argc, char **argv)
 {
 	int		i;
 	size_t	total;
@@ -55,7 +55,7 @@ static void	fill_numbers(t_container *c, int argc, char **argv)
 	idx = 0;
 	while (i < argc)
 	{
-		if (!is_blank_str(argv[i]), c)
+		if (!is_blank_str(argv[i], c))
 			parse_arg_tokens(c, argv[i], &idx);
 		i++;
 	}
@@ -67,7 +67,7 @@ void	parse_args(t_container *c, int argc, char **argv)
 		exit_error(c);
 	c->in->n = 0;
 	c->in->arr = NULL;
-	c->in->n = count_all_numbers(argc, argv);
+	c->in->n = count_all_numbers(c, argc, argv);
 	if (c->in->n == 0)
 		return ;
 	c->in->arr = safe_malloc(c, c->in->n * sizeof(int));
