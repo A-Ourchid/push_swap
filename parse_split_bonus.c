@@ -19,12 +19,12 @@ int	is_space(char ch)
 	return (0);
 }
 
-int	is_blank_str(const char *s)
+int	is_blank_str(const char *s, t_container *c)
 {
 	size_t	i;
 
 	if (!s)
-		return (1);
+		exit_error(c);
 	i = 0;
 	while (s[i])
 	{
@@ -32,6 +32,7 @@ int	is_blank_str(const char *s)
 			return (0);
 		i++;
 	}
+	exit_error(c);
 	return (1);
 }
 

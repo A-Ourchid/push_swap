@@ -21,7 +21,7 @@ static size_t	count_all_numbers(int argc, char **argv)
 	i = 1;
 	while (i < argc)
 	{
-		if (!is_blank_str(argv[i]))
+		if (!is_blank_str(argv[i], c))
 			total += count_words(argv[i]);
 		i++;
 	}
@@ -55,7 +55,7 @@ static void	fill_numbers(t_container *c, int argc, char **argv)
 	idx = 0;
 	while (i < argc)
 	{
-		if (!is_blank_str(argv[i]))
+		if (!is_blank_str(argv[i]), c)
 			parse_arg_tokens(c, argv[i], &idx);
 		i++;
 	}
