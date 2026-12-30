@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   parse_args.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mfares <mfares@student.1337.ma>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/30 15:01:23 by mfares            #+#    #+#             */
+/*   Updated: 2026/12/30 15:01:23 by mfares           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 static size_t	count_all_numbers(t_container *c, int argc,
@@ -10,7 +22,7 @@ static size_t	count_all_numbers(t_container *c, int argc,
 	i = 1;
 	while (i < argc)
 	{
-		if (!is_blank_str(argv[i]))
+		if (!is_blank_str(argv[i], c))
 		{
 			if (!(allow_flags && parse_flag(c, argv[i])))
 				total += count_words(argv[i]);
@@ -48,7 +60,7 @@ static void	fill_numbers(t_container *c, int argc,
 	idx = 0;
 	while (i < argc)
 	{
-		if (!is_blank_str(argv[i]))
+		if (!is_blank_str(argv[i], c))
 		{
 			if (!(allow_flags && is_known_flag(argv[i])))
 				parse_arg_tokens(c, argv[i], &idx);

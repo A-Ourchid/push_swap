@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   stack_utils.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mfares <mfares@student.1337.ma>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/30 15:01:23 by mfares            #+#    #+#             */
+/*   Updated: 2026/12/30 15:01:23 by mfares           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 size_t	sizeof_stack(const t_stack *stack)
@@ -16,7 +28,7 @@ void	build_stack(t_container *c, const int *arr,
 
 	if (!c || !c->a || (n > 0 && !arr))
 		exit_error(c);
-	clear_elements(c->a);
+	clear_elements(c->a); // 3lash t3iytat 3liha hna
 	i = n;
 	while (i > 0)
 	{

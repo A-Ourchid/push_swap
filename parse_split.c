@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   parse_split.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mfares <mfares@student.1337.ma>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/30 15:01:23 by mfares            #+#    #+#             */
+/*   Updated: 2026/12/30 15:01:23 by mfares           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 int	is_space(char ch)
@@ -7,12 +19,12 @@ int	is_space(char ch)
 	return (0);
 }
 
-int	is_blank_str(const char *s)
+int	is_blank_str(const char *s, t_container *c)
 {
 	size_t	i;
 
 	if (!s)
-		return (1);
+		exit_error(c);
 	i = 0;
 	while (s[i])
 	{
@@ -20,6 +32,7 @@ int	is_blank_str(const char *s)
 			return (0);
 		i++;
 	}
+	exit_error(c);
 	return (1);
 }
 

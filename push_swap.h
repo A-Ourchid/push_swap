@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   push_swap.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mfares <mfares@student.1337.ma>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/30 15:01:23 by mfares            #+#    #+#             */
+/*   Updated: 2026/12/30 15:01:23 by mfares           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
@@ -104,7 +116,7 @@ void		rrr(t_container *c);
 int			is_known_flag(const char *arg);
 int			parse_flag(t_container *c, const char *arg);
 int			is_space(char ch);
-int			is_blank_str(const char *s);
+int			is_blank_str(const char *s, t_container *c);
 size_t		count_words(const char *s);
 char		**split_ws(t_container *c, const char *s);
 int			parse_int(const char *s, int *out);

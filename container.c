@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   container.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mfares <mfares@student.1337.ma>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/30 15:01:22 by mfares            #+#    #+#             */
+/*   Updated: 2026/12/30 15:01:22 by mfares           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 void	init_container(t_container *c, int print_ops)
@@ -12,6 +24,8 @@ void	init_container(t_container *c, int print_ops)
 	c->tokens = NULL;
 	c->print_ops = print_ops;
 }
+
+// TODO: print_ops mandanch 3andaha chi fa2ida
 
 void	alloc_container(t_container *c)
 {

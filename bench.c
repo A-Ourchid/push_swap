@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   bench.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mfares <mfares@student.1337.ma>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/30 15:01:22 by mfares            #+#    #+#             */
+/*   Updated: 2026/12/30 15:01:22 by mfares           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 static const char	*strategy_name(int strategy)
@@ -16,7 +28,7 @@ static const char	*complexity_name(int used_strategy)
 	if (used_strategy == STRAT_SIMPLE)
 		return ("O(n^2)");
 	if (used_strategy == STRAT_MEDIUM)
-		return ("O(n*sqrt(n))");
+		return ("O(n√n)");
 	return ("O(n log n)");
 }
 
